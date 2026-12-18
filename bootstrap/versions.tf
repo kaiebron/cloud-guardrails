@@ -13,7 +13,7 @@ terraform {
   # fill in the bucket name from the outputs, and run
   # `terraform init -migrate-state` to move this stack's own state into S3.
   #
-   backend "s3" {
+  backend "s3" {
     bucket       = "cloud-guardrails-tfstate-654822778682"
     key          = "cloud-guardrails/bootstrap.tfstate"
     region       = "us-east-2"
