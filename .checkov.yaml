@@ -1,0 +1,9 @@
+# Checkov settings for the pipeline. Skips for single resources live next to the
+# resource as `#checkov:skip=` comments with a reason, so they're reviewable in code.
+framework:
+  - terraform
+  - github_actions
+compact: true
+quiet: true
+soft-fail: false
+download-external-modules: false

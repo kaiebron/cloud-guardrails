@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+alert_email  = "FILL_IN@example.com"
+github_owner = "FILL_IN_YOUR_GITHUB_USERNAME"
+
+# Optional
+# monthly_budget_usd          = 10
+# github_repo                 = "cloud-guardrails"
+# create_github_oidc_provider = false   # set false if the portfolio pipeline already made it

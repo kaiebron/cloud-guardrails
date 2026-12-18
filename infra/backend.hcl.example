@@ -1,0 +1,2 @@
+# Copy to backend.hcl and paste the state_bucket_name output from bootstrap.
+bucket = "cloud-guardrails-tfstate-REPLACE_WITH_ACCOUNT_ID"
