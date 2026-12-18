@@ -14,6 +14,15 @@ locals {
   github_host  = "token.actions.githubusercontent.com"
   state_prefix = "cloud-guardrails/"
 
+  # GitHub's OIDC subject can name the repo two ways:
+  #   repo:owner/repo                     (classic)
+  #   repo:owner@<id>/repo@<id>           (immutable IDs, sent by newer repos)
+  # Trust both, so the roles keep working either way.
+  sub_repos = compact([
+    "repo:${local.repo}",
+    var.github_owner_id != "" && var.github_repo_id != "" ? "repo:${var.github_owner}@${var.github_owner_id}/${var.github_repo}@${var.github_repo_id}" : "",
+  ])
+
   oidc_provider_arn = var.create_github_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : data.aws_iam_openid_connect_provider.github[0].arn
 
   workload_prefix   = "cloud-guardrails-"
@@ -51,7 +60,7 @@ data "aws_iam_policy_document" "trust_plan" {
     condition {
       test     = "StringEquals"
       variable = "${local.github_host}:sub"
-      values   = ["repo:${local.repo}:pull_request"]
+      values   = [for r in local.sub_repos : "${r}:pull_request"]
     }
   }
 }
@@ -71,7 +80,7 @@ data "aws_iam_policy_document" "trust_apply" {
     condition {
       test     = "StringEquals"
       variable = "${local.github_host}:sub"
-      values   = ["repo:${local.repo}:environment:${var.github_environment}"]
+      values   = [for r in local.sub_repos : "${r}:environment:${var.github_environment}"]
     }
   }
 }

@@ -31,6 +31,28 @@ variable "github_repo" {
   default     = "cloud-guardrails"
 }
 
+variable "github_owner_id" {
+  description = "Numeric GitHub account ID of the owner. Newer repos send it in the OIDC subject (owner@id). Leave empty if not needed."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = can(regex("^[0-9]*$", var.github_owner_id))
+    error_message = "github_owner_id must be digits only, or empty."
+  }
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub repo ID. Newer repos send it in the OIDC subject (repo@id). Leave empty if not needed."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = can(regex("^[0-9]*$", var.github_repo_id))
+    error_message = "github_repo_id must be digits only, or empty."
+  }
+}
+
 variable "github_environment" {
   description = "GitHub environment that gates applies. Add yourself as a required reviewer on it."
   type        = string
