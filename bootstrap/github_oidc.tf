@@ -211,6 +211,11 @@ data "aws_iam_policy_document" "guardrails_write" {
     }
   }
   statement {
+    sid       = "PassConfigServiceLinkedRole"
+    actions   = ["iam:PassRole"]
+    resources = ["arn:${local.partition}:iam::${local.account_id}:role/aws-service-role/config.amazonaws.com/AWSServiceRoleForConfig"]
+  }
+  statement {
     sid       = "ServiceLinkedRoles"
     actions   = ["iam:CreateServiceLinkedRole"]
     resources = ["*"]
