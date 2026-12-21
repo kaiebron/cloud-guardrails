@@ -1,4 +1,5 @@
 resource "aws_guardduty_detector" "main" {
+  #checkov:skip=CKV2_AWS_3:Single account, single region project; no AWS Organizations delegated admin for GuardDuty.
   enable = true
 }
 
