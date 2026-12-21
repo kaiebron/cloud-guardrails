@@ -4,7 +4,7 @@ Event-driven AWS guardrails, written in Terraform: detect common misconfiguratio
 (public S3 buckets, SSH open to the internet, root access keys) and fix them automatically,
 deployed through GitHub Actions with security scanning on every pull request.
 
-> Status: > Status: week 2 of 4. Detection is live: GuardDuty, Security Hub (FSBP), and three AWS Config rules.
+> Status: week 2 of 4. Detection is live: GuardDuty, Security Hub (FSBP),and three AWS Config rules.
 > See [docs/architecture.md](docs/architecture.md) for the full diagram.
 
 ## Layout
