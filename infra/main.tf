@@ -2,8 +2,8 @@
 #
 # Week 1 (now): empty on purpose. This proves the pipeline can sign in with OIDC,
 #               read remote state and run a clean plan before anything real is added.
-# Week 2: modules/detect  -> GuardDuty, Security Hub (FSBP standard), AWS Config
-#                            recorder for S3 buckets, security groups and IAM, three managed rules.
+# Week 2 (done): GuardDuty, Security Hub (FSBP only) and AWS Config recording
+#                S3 buckets and security groups, with three managed rules.
 # Week 3: modules/respond -> EventBridge rules, Python fixer Lambdas, SNS email alerts.
 #
 # Rules for anything added here:

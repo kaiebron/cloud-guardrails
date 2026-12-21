@@ -1,7 +1,7 @@
 # Cloud Guardrails architecture
 
-GitHub renders this diagram on the repo page. Solid boxes are built in week one;
-dashed boxes arrive in weeks 2 and 3.
+GitHub renders this diagram on the repo page. Solid boxes are built in weeks one and two;
+dashed boxes arrive in week 3.
 
 ```mermaid
 flowchart TB
@@ -55,7 +55,7 @@ flowchart TB
   SNS --> EMAIL
 
   classDef later stroke-dasharray: 5 5
-  class GD,SH,CFG,EB,L1,L2,SNS later
+  class EB,L1,L2,SNS later
 ```
 
 ## How a fix happens (week 3 onward)
